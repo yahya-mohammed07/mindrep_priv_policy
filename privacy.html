@@ -12,10 +12,10 @@
 <main>
 <a class="lang" href="privacy-ar.html" hreflang="ar" lang="ar">العربية</a>
 <h1>Privacy Policy</h1>
-<p class="meta">Mindrep (Android app, package com.yahyadapps.mindrep) · Last updated: 28 November 2026</p>
+<p class="meta">Mindrep (Android app, package com.yahyadapps.mindrep) · Last updated: 6 December 2026</p>
 
 <div class="card">
-<p><strong>In short:</strong> Mindrep has no accounts and no servers. Your profile, health answers, workouts, body measurements, photos and focus history stay on your phone. The only things that leave it are ads (Google AdMob), exercise photos downloaded from a public GitHub repository, and an optional sync to Health Connect that you control. None of your health or fitness data is ever sent to us, to AdMob or to anyone else.</p>
+<p><strong>In short:</strong> Mindrep has no accounts and no servers. Your profile, health answers, workouts, body measurements, photos, food and water logs, check-ins and focus history stay on your phone. The only things that leave it are ads (Google AdMob), exercise photos downloaded from a public GitHub repository, a product lookup at Open Food Facts when you scan a food barcode (only the barcode number is sent), and an optional sync to Health Connect that you control. None of your health or fitness data is ever sent to us, to AdMob or to anyone else.</p>
 </div>
 
 <h2>1. Who we are</h2>
@@ -29,23 +29,28 @@
 <li><strong>Women's health answers (optional):</strong> life stage (for example cycling, pregnant, after birth), period start dates, whether you use hormonal contraception, due date, birth date and whether it was a C-section. Used only to adapt workouts (for example swapping moves that are not safe in pregnancy or soon after birth) and to show your cycle phase. Every field is optional and can be cleared.</li>
 <li><strong>Your logs:</strong> finished workouts, sets and reps, cardio sessions, pelvic floor sessions, yoga and mind sessions, habits and streaks.</li>
 <li><strong>Body measurements:</strong> weight and waist entries you choose to add.</li>
+<li><strong>Food log (optional, off until you turn it on):</strong> the foods and meals you log (name, meal, time, and calories, protein, carbs and fat where known), your saved meals, and whether you marked a day as fully logged. Used to show your protein target and, for adults who want them, calorie estimates, including an estimate of what you burn learned from your logs and weight trend.</li>
+<li><strong>Water and check-ins (optional):</strong> the water you log, the morning check-in (sleep hours and quality, mood, energy, soreness) and the evening check-in (day rating, stress, water, food and an optional note). Used to show your trends and to help the coach adapt. Every question can be skipped.</li>
 <li><strong>Progress photos:</strong> photos you choose to add. They are kept in private app storage and are never uploaded by the app.</li>
 <li><strong>Walking and steps:</strong> walking rhythm numbers from the walking tracker and step totals from Health Connect (sections 5 and 8), if you switch those features on.</li>
 <li><strong>Focus lock data:</strong> the apps you chose to limit and their rules, plus usage of those apps only (section 4).</li>
-<li><strong>Coach model:</strong> the adaptive workout suggestions are computed on your phone from your own logs.</li>
+<li><strong>Coach model:</strong> the adaptive workout suggestions are computed on your phone from your own logs, including your check-ins if you use them.</li>
+<li><strong>Food lookup cache:</strong> product details (name and nutrition) of barcodes you scanned, so the same product does not need to be looked up again.</li>
 <li><strong>Game progress:</strong> XP, levels, badges, quests and the weekly league are calculated on your phone from your own logs. League rivals are simulated on the device; there is no online leaderboard and nothing about you is shared.</li>
 </ul>
 <p>We do not use any of this data for advertising, and none of it is passed to the ads SDK.</p>
 
-<h2>3. Camera form check</h2>
+<h2>3. Camera form check and food barcodes</h2>
 <p>If you use the camera form check, the camera preview is analysed live on your phone by Google ML Kit pose detection (the model is bundled inside the app). Camera frames are not saved, recorded or sent anywhere. The camera is only used while that screen is open, and only after you grant the permission.</p>
+<p>If you scan a food barcode, the scan screen is provided by Google Play services (Google code scanner). Mindrep does not get camera access for this and receives only the barcode number. The app then asks <strong>Open Food Facts</strong> (world.openfoodfacts.org) for that product's name and nutrition facts. The request contains only the barcode number and the app's name and version; Open Food Facts also sees your IP address, as any website does. Nothing about you or your logs is sent. Product data comes from the Open Food Facts database under the Open Database License (ODbL). See the <a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a>.</p>
 
 <h2>4. Focus lock (Accessibility service)</h2>
 <p>Focus lock is optional and off until you enable it in Android's Accessibility settings, after an in-app explanation. It uses Android's Accessibility Service API only to learn <em>which app has just opened</em> (its package name), so it can ask you for a short set of exercises before apps you chose to limit. It does not read, record or transmit anything on your screen, such as text, messages, passwords or contacts.</p>
 <p>For the apps you choose to lock, and only those, the app records how often you open them, for how long, and when, plus your unlocks. This is used to apply each app's daily limit, show your habits and learn the times you tend to scroll most. It stays on your phone and is never sent anywhere. Under <em>Focus → Your data</em> you can switch the learning off and delete the history of one app or all of them. You can turn the Focus lock off at any time in Android's Accessibility settings.</p>
 
 <h2>5. Health Connect (optional)</h2>
-<p>If you turn on sync, finished circuit and cardio sessions (type, start and end time) are written to Android Health Connect so other health apps can show them. Session sync is <strong>write-only</strong>. Pelvic floor sessions are never shared. Separately, if you turn on the step counter, the app <strong>reads your step totals</strong> (steps per hour, last 6 weeks) from Health Connect, only with the read-steps permission you grant. They are used on your phone to show today's steps and to learn when you walk; they are never uploaded and never written back. Data read from Health Connect is not used for advertising and is not shared with anyone. You can turn sync off in Settings or revoke the permissions in Health Connect at any time. Once written, that data is handled by Health Connect and the apps you allow, under their own policies.</p>
+<p>If you turn on sync, finished circuit and cardio sessions (type, start and end time) are written to Android Health Connect so other health apps can show them. Session sync is <strong>write-only</strong>. Pelvic floor sessions are never shared. Separately, if you turn on the step counter, the app <strong>reads your step totals</strong> (steps per hour, last 6 weeks) from Health Connect, only with the read-steps permission you grant. They are used on your phone to show today's steps and to learn when you walk; they are never uploaded and never written back. If you turn on food sync, each meal you log (name, meal type, time, calories, protein, carbs and fat) is written to Health Connect, and deleting it in Mindrep deletes it there too. Food sync is <strong>write-only</strong>. If you have already allowed sleep reading, the morning check-in suggests last night's sleep hours from Health Connect; they are saved only as part of the check-in you confirm. Data read from Health Connect is not used for advertising and is not shared with anyone. You can turn sync off in Settings or revoke the permissions in Health Connect at any time. Once written, that data is handled by Health Connect and the apps you allow, under their own policies.</p>
+<p>When you open Smartwatch &amp; health in Settings, Mindrep reads the types you allow from Health Connect: steps, distance, exercise duration, floors climbed, estimated active and total energy, sleep duration, heart rate, resting heart rate, heart rate variability, breathing rate, blood oxygen, estimated VO₂ max, weight and body fat. It compares the last two completed seven-day periods on your phone. The feature keeps readings in memory while the view is open and excludes them from uploads, ads and backups. Use Health Connect settings to change or revoke access.</p>
 
 <h2>6. Ads and the third parties involved</h2>
 <p>The app is free and shows ads through <strong>Google AdMob</strong>: one banner on the Progress tab, one clearly marked native ad inside the Library list, at most two full-screen ads a day after a finished workout, and an optional rewarded ad that you choose to watch (for example to save a streak or unlock a colour theme). There are no ads during workouts, pelvic floor sets, onboarding, Settings or the focus lock. Ad content is limited to a PG rating.</p>
@@ -58,6 +63,7 @@
 <tbody>
 <tr><td>Google AdMob / User Messaging Platform</td><td>Ad requests, consent state, device identifiers as described above</td><td>Show ads and record your consent choice</td></tr>
 <tr><td>GitHub (raw.githubusercontent.com)</td><td>Downloads exercise photos from the public <em>free-exercise-db</em> project. GitHub sees your IP address and which image is requested; no account or personal data is sent by the app.</td><td>Show real start and finish photos of exercises (cached on your phone)</td></tr>
+<tr><td>Open Food Facts (world.openfoodfacts.org)</td><td>Only when you scan a food barcode: the barcode number and the app's name and version. Open Food Facts sees your IP address; no account or personal data is sent.</td><td>Fill in the product's name and nutrition facts (cached on your phone)</td></tr>
 <tr><td>Links you tap</td><td>Opens PubMed, DOI or other pages in your browser</td><td>Science references in the Library</td></tr>
 </tbody>
 </table>
@@ -68,11 +74,13 @@
 <li><strong>Camera:</strong> form check and progress photos.</li>
 <li><strong>Notifications:</strong> reminders and the running-workout notification.</li>
 <li><strong>Alarms &amp; reminders (exact alarms):</strong> deliver reminders on time. Optional; without it reminders may arrive up to an hour late.</li>
-<li><strong>Internet:</strong> ads and exercise photos.</li>
+<li><strong>Internet:</strong> ads, exercise photos and food barcode lookups.</li>
 <li><strong>Foreground service (health), vibration, high sampling rate sensors, wake lock:</strong> keep a running workout timer and the walking tracker alive and give haptic feedback.</li>
 <li><strong>Run at startup:</strong> restore reminders after a reboot.</li>
 <li><strong>Health Connect write (exercise):</strong> optional sync, section 5.</li>
+<li><strong>Health Connect write (nutrition):</strong> optional food sync, section 5.</li>
 <li><strong>Health Connect read (steps):</strong> optional step counter, section 5.</li>
+<li><strong>Health Connect read (wearable trends):</strong> optional activity, sleep, vital and body measurements, section 5.</li>
 <li><strong>Motion sensor (accelerometer):</strong> read in short bursts every few minutes by the walking tracker (a foreground service with a small notification), which you can turn off in Settings. The raw readings are used on the phone to work out your walking rhythm and steadiness, then discarded; only those few numbers (steps a minute, steadiness, left-right match) are saved, on the phone for up to 30 days, and are never uploaded.</li>
 <li><strong>Accessibility service:</strong> optional focus lock, section 4.</li>
 <li><strong>Advertising ID:</strong> used by Google AdMob, section 6.</li>
